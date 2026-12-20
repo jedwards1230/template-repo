@@ -3,7 +3,7 @@
 ## Purpose
 
 <TODO(template): what this project does and why it exists — one or two
-paragraphs. This is the doc CLAUDE.md points to before any structural
+paragraphs. This is the doc AGENTS.md points to before any structural
 change, so keep it current as the design evolves.>
 
 ## Users
@@ -14,7 +14,7 @@ agent/client? What does each of them need from it?>
 ## Requirements
 
 <TODO(template): the must-have behaviors, invariants, and constraints.
-Prefer a numbered list you can reference by number elsewhere — CLAUDE.md's
+Prefer a numbered list you can reference by number elsewhere — AGENTS.md's
 "Architecture invariants" should trace back to entries here.>
 
 ## Non-goals

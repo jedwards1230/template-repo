@@ -49,7 +49,7 @@ jobs:
 
   # Fails only in repos generated FROM this template (never in the template
   # itself) if any `TODO(template)` placeholder markers are still tracked —
-  # see CONTRIBUTING.md, CLAUDE.md, docs/PRD.md, docs/TESTING.md.
+  # see CONTRIBUTING.md, AGENTS.md, docs/PRD.md, docs/TESTING.md.
   template-placeholders:
     name: Template placeholders
     if: github.repository != 'jedwards1230/template-repo'

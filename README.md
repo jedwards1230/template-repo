@@ -33,7 +33,7 @@ docs/
   TESTING.md             # Test-layer table + anti-patterns to avoid
 .gitignore               # Common patterns + .claude/settings.local.json
 .pre-commit-config.yaml  # trailing-whitespace, end-of-file, check-yaml, etc.
-CLAUDE.md                # Project instructions for Claude Code — a map, not a manual
+AGENTS.md                # Agent instructions (Claude Code and others) — a map, not a manual
 CONTRIBUTING.md          # Build, test, lint, PR, and release process
 README.md                # This file
 ```
@@ -41,9 +41,11 @@ README.md                # This file
 ## Quick Setup
 
 1. Copy this template into your new repo
-2. Fill in `CLAUDE.md`, `CONTRIBUTING.md`, `docs/PRD.md`, and `docs/TESTING.md`
+2. Fill in `AGENTS.md`, `CONTRIBUTING.md`, `docs/PRD.md`, and `docs/TESTING.md`
    with project-specific content — each has `TODO(template)` markers where a
    real answer belongs (see [Placeholder Gate](#placeholder-gate) below)
+   `AGENTS.md` is the only agent file: don't add a `CLAUDE.md`, which makes
+   Claude Code ignore `AGENTS.md`
 3. Edit `.devcontainer/Dockerfile` to add your language toolchain
 4. Edit `.devcontainer/entrypoint.sh` to install dependencies and fetch secrets
 5. Edit `.claude/hooks/session-start.sh` to install tools in Claude Code Web
@@ -83,7 +85,7 @@ need.
 the `TODO(template)` marker and fails if any remain. It's skipped (not run)
 in `jedwards1230/template-repo` itself, so the template stays green — but it
 runs in every repo generated *from* the template, so CI stays red until every
-`TODO(template)` in `CLAUDE.md`, `CONTRIBUTING.md`, `docs/PRD.md`, and
+`TODO(template)` in `AGENTS.md`, `CONTRIBUTING.md`, `docs/PRD.md`, and
 `docs/TESTING.md` (and this README, once you've written a real one for your
 project) has been replaced with real content.
 
