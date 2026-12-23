@@ -24,7 +24,7 @@ opinionated scaffold that works in both local devcontainers and Claude Code Web
   dependabot.yml         # Weekly grouped updates for GitHub Actions + the devcontainer image
   workflows/
     ci.yml               # Test + lint (language-agnostic stub) + template-placeholders gate
-    build.yml            # Docker build + push to GHCR
+    build.yml            # Docker build + push to GHCR (skipped until a root Dockerfile exists)
     auto-release.yml     # Release on merge to main, bump picked from semver:* labels
     release.yml          # Tag + GitHub release (called by auto-release.yml, or manual)
     claude-pr-review.yml # AI code review on PRs
@@ -74,7 +74,7 @@ body of each script with your project logic.
 | Workflow | Trigger | Purpose |
 |----------|---------|---------|
 | `ci.yml` | Push to main, PRs | Test + lint stub, placeholder gate, and gate job for branch protection |
-| `build.yml` | Push to main, tags | Docker build + push to GHCR with metadata tags |
+| `build.yml` | Push to main, tags | Docker build + push to GHCR with metadata tags; skipped with a notice until the repo has a root `Dockerfile` (`.devcontainer/Dockerfile` doesn't count) |
 | `auto-release.yml` | Push to main, `workflow_dispatch` | Reads the merged PR's `semver:*` label, calls `release.yml`; skips `semver:none`, a generated repo's first commit, and pushes to the template repo |
 | `release.yml` | Called by `auto-release.yml` or `workflow_dispatch` | Compute semver, create tag + GitHub release |
 | `claude-pr-review.yml` | PRs (opened, sync, ready, reopened) | AI code review via Claude |
