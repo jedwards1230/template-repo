@@ -35,6 +35,7 @@ docs/
 .pre-commit-config.yaml  # trailing-whitespace, end-of-file, check-yaml, etc.
 AGENTS.md                # Agent instructions (Claude Code and others) — a map, not a manual
 CONTRIBUTING.md          # Build, test, lint, PR, and release process
+LICENSE                  # MIT; check it before you publish (see Quick Setup)
 README.md                # This file
 ```
 
@@ -46,10 +47,13 @@ README.md                # This file
    real answer belongs (see [Placeholder Gate](#placeholder-gate) below)
    `AGENTS.md` is the only agent file: don't add a `CLAUDE.md`, which makes
    Claude Code ignore `AGENTS.md`
-3. Edit `.devcontainer/Dockerfile` to add your language toolchain
-4. Edit `.devcontainer/entrypoint.sh` to install dependencies and fetch secrets
-5. Edit `.claude/hooks/session-start.sh` to install tools in Claude Code Web
-6. Install pre-commit (`pip install pre-commit`) then run `pre-commit install` to enable git hooks
+3. Check `LICENSE`: it is copied into your repo as MIT with the template's
+   year and copyright holder. Update both, or replace or delete the file if MIT
+   isn't what you want. The placeholder gate doesn't check it
+4. Edit `.devcontainer/Dockerfile` to add your language toolchain
+5. Edit `.devcontainer/entrypoint.sh` to install dependencies and fetch secrets
+6. Edit `.claude/hooks/session-start.sh` to install tools in Claude Code Web
+7. Install pre-commit (`pip install pre-commit`) then run `pre-commit install` to enable git hooks
 
 ## Hook Overview
 
@@ -124,3 +128,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for build, test, lint, PR, and release in
 
 The `session-start.sh` hook checks `CLAUDE_CODE_REMOTE=true` to detect
 ephemeral web containers and run one-time tool installation.
+
+## License
+
+[MIT](LICENSE)
