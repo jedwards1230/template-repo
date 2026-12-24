@@ -1,3 +1,6 @@
+# Builds the Dockerfile at the repo root and pushes the image to GHCR.
+# While there is no root Dockerfile, the build job is skipped with a notice.
+# .devcontainer/Dockerfile is only for development and doesn't count.
 name: Build
 run-name: "Build — ${{ github.ref_name }}"
 
@@ -13,8 +16,31 @@ env:
   IMAGE_NAME: ${{ github.repository }}
 
 jobs:
+  # hashFiles() isn't available in a job-level `if`, so check in a job.
+  detect:
+    name: Detect Dockerfile
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      dockerfile: ${{ steps.check.outputs.dockerfile }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check for a root Dockerfile
+        id: check
+        run: |
+          if [ -f Dockerfile ]; then
+            echo "dockerfile=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "dockerfile=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No Dockerfile at the repo root; skipping the image build. Add one to build and push an image."
+          fi
+
   docker:
     name: Docker Build
+    needs: [detect]
+    if: needs.detect.outputs.dockerfile == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
