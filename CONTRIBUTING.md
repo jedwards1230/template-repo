@@ -8,38 +8,14 @@ go through the workflow below.
 <TODO(template): language/runtime version and required tools — e.g. "Go ≥
 1.25 and `golangci-lint`.">
 
-The repository ships a devcontainer (`.devcontainer/`) with the full toolchain
-preinstalled — opening the repo in it is the quickest way to get a working
-environment.
-
-## Build, test & lint
-
-```bash
-# TODO(template): the exact commands CI runs — uncomment and customize the
-# matching block in `.github/workflows/ci.yml`, then keep this list in sync
-# with it. e.g.:
-#
-# Go:
-#   go build ./... && go vet ./... && go test -race ./...
-#   golangci-lint run
-#
-# Node/Bun:
-#   bun install && bun run lint && bun test
-#
-# Python:
-#   pip install -r requirements.txt && pytest
-```
-
-## Documentation
-
-Keep documentation current as part of the change, not as a follow-up — update
-the README, [`docs/PRD.md`](docs/PRD.md)/[`docs/TESTING.md`](docs/TESTING.md),
-and any affected package docs in the same PR.
+Open the [devcontainer](.devcontainer/devcontainer.json) or install the tools locally.
+Run `pre-commit install` to enable the repository hooks.
 
 ## Before you open a PR
 
-- Make sure all CI checks pass locally first — run the formatter, linter, and tests.
-- Run `pre-commit run --all-files` (this repo uses pre-commit hooks).
+- Use the [testing guide](docs/testing.md) to choose checks for each affected
+  surface. State what you ran or tried, what happened and what remains unverified.
+- Update affected guides, package docs and task links in the same PR.
 
 ## Branching & commits
 
@@ -51,10 +27,19 @@ and any affected package docs in the same PR.
 ## Pull requests
 
 - Open the PR against `main`.
-- Every PR runs CI (required check: **CI**). Resolve **all** review threads before the PR is merged.
+- The [CI workflow](.github/workflows/ci.yml) reports **CI** on PRs to `main`.
+  Requiring that check is a separate branch ruleset setting.
 - An automated code review runs on each PR; address and resolve its threads like any other review.
-- A PR can be merged once CI is green and all review threads are resolved.
+- Wait for green CI and resolve **all** review threads before merging.
 
 ## Releases
 
-Merging a PR to `main` cuts a versioned release via the shared `ai-release.yml` reusable workflow (see `.github/workflows/auto-release.yml`). Label the PR `semver:patch`, `semver:minor`, or `semver:major` to pick the bump; without a `semver:*` label it releases as a patch. Label it `semver:none` to merge without releasing. The first commit of a repo generated from the template does not release, and neither does a push to the template repo itself (edge cases: see the header of `auto-release.yml`). For a manual release or a dry-run preview, run `auto-release.yml` via `workflow_dispatch`. A release publishes a single immutable `vX.Y.Z` tag with AI-generated release notes.
+[Auto Release](.github/workflows/auto-release.yml) reads the merged PR's label:
+`semver:major`, `semver:minor` or `semver:patch` picks the bump; `semver:none`
+skips publishing. Without a label the default is patch, including pushes without
+an associated PR. The initial push to a generated repo and pushes to the template
+itself don't release. See the workflow header for lookup failures and edge cases.
+
+Run Auto Release manually with `dry_run` to preview the version and notes without
+tagging. Otherwise [Release](.github/workflows/release.yml) publishes the `vX.Y.Z`
+tag and GitHub release with AI-generated notes.
