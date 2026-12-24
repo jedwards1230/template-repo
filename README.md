@@ -29,12 +29,13 @@ opinionated scaffold that works in both local devcontainers and Claude Code Web
     release.yml          # Tag + GitHub release (called by auto-release.yml, or manual)
     claude-pr-review.yml # AI code review on PRs
 docs/
-  PRD.md                 # Purpose, users, requirements, non-goals, open questions
-  TESTING.md             # Test-layer table + anti-patterns to avoid
+  overview.md            # Audience, outcome and scope
+  architecture.md        # A key flow and why its boundary matters
+  testing.md             # What to check, expected results and limits
 .gitignore               # Common patterns + .claude/settings.local.json
 .pre-commit-config.yaml  # trailing-whitespace, end-of-file, check-yaml, etc.
 AGENTS.md                # Agent instructions (Claude Code and others) — a map, not a manual
-CONTRIBUTING.md          # Build, test, lint, PR, and release process
+CONTRIBUTING.md          # Getting started, checks, PR and release process
 LICENSE                  # MIT; check it before you publish (see Quick Setup)
 README.md                # This file
 ```
@@ -42,11 +43,11 @@ README.md                # This file
 ## Quick Setup
 
 1. Copy this template into your new repo
-2. Fill in `AGENTS.md`, `CONTRIBUTING.md`, `docs/PRD.md`, and `docs/TESTING.md`
-   with project-specific content — each has `TODO(template)` markers where a
-   real answer belongs (see [Placeholder Gate](#placeholder-gate) below)
-   `AGENTS.md` is the only agent file: don't add a `CLAUDE.md`, which makes
-   Claude Code ignore `AGENTS.md`
+2. Adapt `AGENTS.md`, `CONTRIBUTING.md` and the three examples in `docs/`.
+   A few lines per topic are enough. Link tasks to the right guide; add a
+   separate page only when someone would read it independently. Keep safety
+   rules in `AGENTS.md`. Don't add a `CLAUDE.md` that shadows it.
+   Replace the markers described in [Placeholder Gate](#placeholder-gate).
 3. Check `LICENSE`: it is copied into your repo as MIT with the template's
    year and copyright holder. Update both, or replace or delete the file if MIT
    isn't what you want. The placeholder gate doesn't check it
@@ -85,32 +86,18 @@ need.
 
 ## Placeholder Gate
 
-`ci.yml` has a `template-placeholders` job that greps all tracked files for
-the `TODO(template)` marker and fails if any remain. It's skipped (not run)
-in `jedwards1230/template-repo` itself, so the template stays green — but it
-runs in every repo generated *from* the template, so CI stays red until every
-`TODO(template)` in `AGENTS.md`, `CONTRIBUTING.md`, `docs/PRD.md`, and
-`docs/TESTING.md` (and this README, once you've written a real one for your
-project) has been replaced with real content.
+In generated repos, `ci.yml` fails the `template-placeholders` job if any
+tracked file except `ci.yml` itself still contains `TODO(template)`. Replace
+this README and customize the marked examples, including HTML comments in
+`docs/`. The job is skipped in `jedwards1230/template-repo`.
 
 Use the same marker for any new placeholder you add so the gate keeps
 catching it.
 
 ## Releases
 
-Every merge to `main` releases unless told not to. `auto-release.yml` reads
-the merged PR's label: `semver:major`, `semver:minor`, or `semver:patch` picks
-the bump, `semver:none` skips the release, and no `semver:*` label means a
-patch release. A push with no matching merged PR also releases as patch, with
-a warning (unless its parent commits can't be read either; then it skips, also
-with a warning).
-
-Two kinds of push do not release: the first commit of a repo generated from
-this template, and any push to the template repo itself. (The edge cases are
-spelled out in the header of `auto-release.yml`.) To cut a release by
-hand (including in the template repo), run `auto-release.yml` via
-`workflow_dispatch`; its `dry_run` option previews the version and notes
-without tagging.
+See [release policy](CONTRIBUTING.md#releases) before merging. By default,
+merges to `main` in generated repositories publish a patch release.
 
 A generated repo gets the template's files, not its labels: it starts with
 GitHub's default label set, so create the `semver:*` labels once after
@@ -122,7 +109,7 @@ for l in major:B60205 minor:FBCA04 patch:0E8A16 none:C2E0C6; do gh label create 
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for build, test, lint, PR, and release instructions.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for checks, PRs and releases.
 
 ## Claude Code Web
 
