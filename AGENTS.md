@@ -8,6 +8,9 @@
 - Changing how components interact → [Architecture](docs/architecture.md)
 - Choosing checks for a change → [Testing](docs/testing.md)
 - Preparing a PR or release → [Contributing](CONTRIBUTING.md)
+- Changing visible UI → [Capture and inspect the result](docs/testing.md#visual-evidence)
+  and embed it in the PR description before review, without waiting to be asked.
+  Never upload secrets, private data or uninspected captures.
 - Changing Claude Code hooks → [Hook configuration](.claude/settings.json)
 
 Keep durable decisions in the repo, not only in session memory. Link new
