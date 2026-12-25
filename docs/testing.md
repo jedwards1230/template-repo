@@ -13,3 +13,22 @@ The **Test** job does not exercise application behavior until you configure it.
 Keep a regression test or repeatable scenario for each bug fix.
 
 <!-- TODO(template): Replace these rows with your actual checks, fixtures, CI triggers and limits. For UI, include the client, interaction and visible result. -->
+
+## Visual evidence
+
+If your project has a UI, document its launch command, safe fixtures and
+capture tools here. For a visible change:
+
+1. Run the changed code with representative, sanitized data. Capture the actual
+   result in the browser, app window, terminal or on the device. Label the
+   environment; distinguish a simulator or faithful render from real hardware.
+2. Show the affected layouts and states, not a fixed number of screenshots.
+   For fixes, show before and after when practical. Record motion when a still
+   misses the behavior.
+3. Open each image or play the recording in a visual viewer before uploading.
+   Check the intended result, clipping, readability and sensitive details.
+   Don't claim a visual check from test output alone.
+4. Paste or drag approved captures into GitHub's PR description editor. Keep
+   the generated embed or video URL, add descriptive alt text or captions and
+   check the preview. Don't use unrelated upload sites. If any step is blocked,
+   use the [PR fallback](../CONTRIBUTING.md#pull-requests).

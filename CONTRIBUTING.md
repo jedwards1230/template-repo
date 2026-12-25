@@ -27,6 +27,11 @@ Run `pre-commit install` to enable the repository hooks.
 ## Pull requests
 
 - Open the PR against `main`.
+- For visible UI changes, include [visual evidence](docs/testing.md#visual-evidence)
+  in the PR description before requesting review. Refresh it if the result
+  changes. If capture, inspection or attachment is unsafe or unavailable, give
+  the reason, exact steps to reproduce the view and checks performed instead.
+  This is a review aid, not a merge gate. Skip it for nonvisual changes.
 - The [CI workflow](.github/workflows/ci.yml) reports **CI** on PRs to `main`.
   Requiring that check is a separate branch ruleset setting.
 - An automated code review runs on each PR; address and resolve its threads like any other review.
