@@ -8,14 +8,7 @@ opinionated scaffold that works in both local devcontainers and Claude Code Web
 
 ```
 .claude/
-  settings.json          # Hook wiring + minimal read-only permissions
-  hooks/
-    session-start.sh     # Detects Claude Code Web; add tool installs here
-    pre-tool-use.sh      # Runs before every tool call (block/validate)
-    post-tool-use.sh     # Runs after every tool call (auto-format)
-    stop.sh              # Runs when Claude finishes a response (lint/test)
-    subagent-stop.sh     # Runs when a subagent finishes
-    session-end.sh       # Runs on session end (cleanup)
+  settings.json          # Minimal read-only permissions
 .devcontainer/
   devcontainer.json      # VS Code devcontainer config
   entrypoint.sh          # Runs on container start (secrets, deps, git config)
@@ -23,7 +16,7 @@ opinionated scaffold that works in both local devcontainers and Claude Code Web
 .github/
   dependabot.yml         # Weekly grouped updates for GitHub Actions + the devcontainer image
   workflows/
-    ci.yml               # Test + lint (language-agnostic stub) + template-placeholders gate
+    ci.yml               # Test stub (fails until you replace it) + template-placeholders gate
     build.yml            # Docker build + push to GHCR (skipped until a root Dockerfile exists)
     auto-release.yml     # Release on merge to main, bump picked from semver:* labels
     release.yml          # Tag + GitHub release (called by auto-release.yml, or manual)
@@ -53,22 +46,9 @@ README.md                # This file
    isn't what you want. The placeholder gate doesn't check it
 4. Edit `.devcontainer/Dockerfile` to add your language toolchain
 5. Edit `.devcontainer/entrypoint.sh` to install dependencies and fetch secrets
-6. Edit `.claude/hooks/session-start.sh` to install tools in Claude Code Web
+6. Replace the **Test** step in `.github/workflows/ci.yml`. It fails in your
+   repo until you do
 7. Install pre-commit (`pip install pre-commit`) then run `pre-commit install` to enable git hooks
-
-## Hook Overview
-
-All hooks are unconfigured stubs. They exit 0 and print a notice. Replace the
-body of each script with your project logic.
-
-| Hook | When it fires | Common use |
-|------|--------------|------------|
-| `session-start.sh` | Fresh session only (not resume) | Install CLI tools in web sessions |
-| `pre-tool-use.sh` | Before every tool call | Block dangerous commands |
-| `post-tool-use.sh` | After every tool call | Auto-format modified files |
-| `stop.sh` | When Claude finishes responding | Run linters / tests |
-| `subagent-stop.sh` | When a subagent finishes | Aggregate results |
-| `session-end.sh` | Session terminates | Cleanup temp files |
 
 ## GitHub Actions Workflows
 
@@ -81,8 +61,9 @@ body of each script with your project logic.
 | `claude-pr-review.yml` | PRs (opened, sync, ready, reopened) | AI code review via Claude |
 
 The CI workflow's `test` job is a language-agnostic stub with commented
-examples for Go, Node/Bun, and Python. Uncomment and customize the section you
-need.
+examples for Go, Node/Bun, and Python. In generated repos it fails until you
+replace its last step with real checks, so an unconfigured repo can't report
+green tests. It passes in `jedwards1230/template-repo`.
 
 ## Placeholder Gate
 
@@ -110,11 +91,6 @@ for l in major:B60205 minor:FBCA04 patch:0E8A16 none:C2E0C6; do gh label create 
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for checks, PRs and releases.
-
-## Claude Code Web
-
-The `session-start.sh` hook checks `CLAUDE_CODE_REMOTE=true` to detect
-ephemeral web containers and run one-time tool installation.
 
 ## License
 
