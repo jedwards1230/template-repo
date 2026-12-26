@@ -44,8 +44,16 @@ jobs:
       #   - run: pytest
       # ---------------------------------------------------------------
 
-      - name: Placeholder
-        run: echo "TODO(template) — add test and lint steps"
+      # Replace this step. It passes only in the template repo, so a generated
+      # repo can't report green tests before it has any.
+      - name: Tests not configured
+        run: |
+          if [ "$GITHUB_REPOSITORY" = "jedwards1230/template-repo" ]; then
+            echo "Template repo: nothing to test."
+            exit 0
+          fi
+          echo "::error file=.github/workflows/ci.yml::No tests configured. Replace this step with your project's test and lint steps."
+          exit 1
 
   # Fails only in repos generated FROM this template (never in the template
   # itself) if any `TODO(template)` placeholder markers are still tracked —

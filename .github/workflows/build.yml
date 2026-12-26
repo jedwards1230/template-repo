@@ -77,12 +77,16 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Summary
+        env:
+          TAGS: ${{ steps.meta.outputs.tags }}
         run: |
-          echo "### Docker Build" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "**Image:** \`${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}\`" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "**Tags:**" >> "$GITHUB_STEP_SUMMARY"
-          echo '${{ steps.meta.outputs.tags }}' | while read -r tag; do
-            echo "- \`$tag\`" >> "$GITHUB_STEP_SUMMARY"
-          done
+          {
+            echo "### Docker Build"
+            echo ""
+            echo "**Image:** \`${REGISTRY}/${IMAGE_NAME}\`"
+            echo ""
+            echo "**Tags:**"
+            while IFS= read -r tag; do
+              echo "- \`$tag\`"
+            done <<< "$TAGS"
+          } >> "$GITHUB_STEP_SUMMARY"
